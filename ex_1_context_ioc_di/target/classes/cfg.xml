@@ -1,0 +1,40 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+
+    <!-- Garage beans -->
+
+    <bean class="spring.fundamenals.example.Garage" id="g_bike">
+        <constructor-arg name="vehicle" ref="v_bike"/> 
+    </bean>
+
+    <bean class="spring.fundamenals.example.Garage" id="g_car" lazy-init="true">
+        <!-- Constructor injection via arguement name -->
+        <constructor-arg name="vehicle" ref="v_car"/> 
+    </bean>
+
+    <bean class="spring.fundamenals.example.Garage" id="g_scooter">
+        <!-- Setter injection -->
+        <constructor-arg name="vehicle" ref="v_scooter"/>
+    </bean>
+
+    <bean class="spring.fundamenals.example.Garage" id="g_truck" lazy-init="true">
+        <!-- Constructor injection via arguement index -->
+        <constructor-arg name="vehicle" ref="v_truck"/>
+    </bean>
+
+    <!-- Vehicle beans -->
+
+    <bean class="spring.fundamenals.example.vehicles.Bike" id="v_bike"/>
+
+    <bean class="spring.fundamenals.example.vehicles.Car" id="v_car"/>
+
+    <bean class="spring.fundamenals.example.vehicles.Scooter" id="v_scooter" />
+
+    <bean class="spring.fundamenals.example.vehicles.Truck" id="v_truck" lazy-init="true"/>
+
+    <!-- -->
+
+</beans>

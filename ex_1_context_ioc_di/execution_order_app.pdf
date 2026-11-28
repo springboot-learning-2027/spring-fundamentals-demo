@@ -1,0 +1,409 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 11 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 4000 >>
+stream
+BT
+/F1 9 Tf
+12 TL
+50 780 Td
+(================================================================================) Tj
+T*
+(                SPRING IoC / DI DEMO  -  EXECUTION ORDER) Tj
+T*
+(                App.java  +  src/main/resources/cfg.xml) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(NOTE: Derived by reading the source. The project was NOT executed) Tj
+T*
+(      \(the shell is unavailable in this workspace\). Output below is) Tj
+T*
+(      predicted from Spring container semantics.) Tj
+T*
+() Tj
+T*
+(VERIFIED AGAINST: App.java, cfg.xml, Garage.java, Vehicle.java,) Tj
+T*
+(                 Bike.java, Car.java, Scooter.java, Truck.java, Jeep.java) Tj
+T*
+() Tj
+T*
+(================================================================================) Tj
+T*
+(1.  BEAN REGISTRATION ORDER  \(XML document order drives everything\)) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+( #   BEAN                 CLASS                        LAZY  NOTE) Tj
+T*
+( --  -------------------  ---------------------------  ----  -------------------) Tj
+T*
+(  1  g_bike               Garage                       no    ctor-injects v_bike) Tj
+T*
+(  2  g_car                Garage                       YES   ctor-injects v_car) Tj
+T*
+(  3  g_scooter            Garage                       no    ctor-injects v_scooter) Tj
+T*
+(  4  g_truck              Garage                       YES   ctor-injects v_truck) Tj
+T*
+(  5  \(anonymous Garage\)   Garage                       YES   autowire=byType) Tj
+T*
+(                                                           primary=true) Tj
+T*
+(  6  v_bike               vehicles.impl.Bike           no    -) Tj
+T*
+(  7  v_car                vehicles.impl.Car            no    -) Tj
+T*
+(  8  v_scooter            vehicles.impl.Scooter        no    -) Tj
+T*
+(  9  v_truck              vehicles.impl.Truck          YES   -) Tj
+T*
+( 10  \(anonymous Jeep\)     vehicles.impl.Jeep           no    primary=true) Tj
+T*
+() Tj
+T*
+(The anonymous Garage has no id, so Spring derives the bean name from) Tj
+T*
+(the fully-qualified class name: spring.fundamentals.example.Garage) Tj
+T*
+() Tj
+T*
+(================================================================================) Tj
+T*
+(2.  PHASE 0 - main\(\) STARTS) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(  App.java:12   System.out.println\(empty string\)   -> blank line) Tj
+T*
+(  App.java:14   new ClassPathXmlApplicationContext\(cfg.xml\)) Tj
+T*
+() Tj
+T*
+(  The context constructor calls refresh\(\), which:) Tj
+T*
+(    a\) parses cfg.xml and registers all 10 bean definitions) Tj
+T*
+(    b\) pre-instantiates every NON-lazy singleton, in registration order) Tj
+T*
+(    c\) resolves dependencies on demand, before the dependent bean) Tj
+T*
+() Tj
+T*
+(  Consequence: a dependency declared LATER in the file can be built) Tj
+T*
+(  FIRST, because the eager bean that needs it is earlier in the order.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 11 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4000 >>
+stream
+BT
+/F1 9 Tf
+12 TL
+50 780 Td
+(================================================================================) Tj
+T*
+(3.  PHASE 1 - EAGER INSTANTIATION \(during refresh\)) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(  Walk the registry in order, skip lazy beans, build dependencies first:) Tj
+T*
+() Tj
+T*
+(   1  g_bike     needs v_bike -> build v_bike first) Tj
+T*
+(                   Vehicle 'BIKE_#_01' has been built.) Tj
+T*
+(                   \(then Garage GAR_#_01\)) Tj
+T*
+(   2  g_car      SKIPPED \(lazy\)) Tj
+T*
+(   3  g_scooter  needs v_scooter -> build v_scooter) Tj
+T*
+(                   Vehicle 'SCOOTER_#_02' has been built.) Tj
+T*
+(                   \(then Garage GAR_#_02\)) Tj
+T*
+(   4  g_truck    SKIPPED \(lazy\)) Tj
+T*
+(   5  anon Garage SKIPPED \(lazy\)) Tj
+T*
+(   6  v_bike     already a cached singleton -> no-op) Tj
+T*
+(   7  v_car      EAGER -> builds now: Vehicle 'CAR_#_03') Tj
+T*
+(   8  v_scooter  cached -> no-op) Tj
+T*
+(   9  v_truck    SKIPPED \(lazy\)) Tj
+T*
+(  10  Jeep       Vehicle 'JEEP_#_04' has been built.) Tj
+T*
+() Tj
+T*
+(  PREDICTED CONSOLE OUTPUT \(startup\):) Tj
+T*
+() Tj
+T*
+(    Vehicle 'BIKE_#_01' has been built.) Tj
+T*
+(    Garage 'GAR_#_01' has been constructed. | info -> Garage [id=GAR_#_) Tj
+T*
+(    01, vehicle=null]) Tj
+T*
+(    Parking vehicle 'BIKE_#_01'  into garage 'GAR_#_01'.) Tj
+T*
+(    Vehicle 'SCOOTER_#_02' has been built.) Tj
+T*
+(    Garage 'GAR_#_02' has been constructed. | info -> Garage [id=GAR_#_) Tj
+T*
+(    02, vehicle=null]) Tj
+T*
+(    Parking vehicle 'SCOOTER_#_02'  into garage 'GAR_#_02'.) Tj
+T*
+(    Vehicle 'CAR_#_03' has been built.) Tj
+T*
+(    Vehicle 'JEEP_#_04' has been built.) Tj
+T*
+() Tj
+T*
+(  TWO DETAILS WORTH CATCHING:) Tj
+T*
+() Tj
+T*
+(    * The constructed line ALWAYS shows vehicle=null, because this\(\)) Tj
+T*
+(      runs before the vehicle field is assigned.) Tj
+T*
+(    * CAR_#_03 appears AFTER the scooters, because v_car sits at) Tj
+T*
+(      position 7 while g_scooter sits at position 3. Declaration) Tj
+T*
+(      order, not alphabetical order, decides.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 11 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 4000 >>
+stream
+BT
+/F1 9 Tf
+12 TL
+50 780 Td
+(================================================================================) Tj
+T*
+(4.  PHASE 2 - THE getBean\(\) CALLS) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(  L18  getBean\("g_bike"\)      cached singleton        -> silent) Tj
+T*
+(  L19  getBean\("g_car"\)       LAZY -> builds now) Tj
+T*
+(  L20  getBean\("g_scooter"\)   cached                  -> silent) Tj
+T*
+(  L21  getBean\("g_truck"\)     LAZY -> builds garage + lazy v_truck) Tj
+T*
+(  L22  getBean\(Garage.class\)  type lookup, 5 candidates) Tj
+T*
+() Tj
+T*
+(  L19 in detail: v_car already exists \(built in phase 1\), so only the) Tj
+T*
+(  garage is constructed:) Tj
+T*
+() Tj
+T*
+(    Garage 'GAR_#_03' has been constructed. | info -> ... vehicle=null) Tj
+T*
+(    Parking vehicle 'CAR_#_03'  into garage 'GAR_#_03'.) Tj
+T*
+() Tj
+T*
+(  L21 in detail: both the garage AND its vehicle wake up together:) Tj
+T*
+() Tj
+T*
+(    Vehicle 'TRUCK_#_05' has been built.) Tj
+T*
+(    Garage 'GAR_#_04' has been constructed. | info -> ... vehicle=null) Tj
+T*
+(    Parking vehicle 'TRUCK_#_05'  into garage 'GAR_#_04'.) Tj
+T*
+() Tj
+T*
+(  L22 in detail - the sharpest lesson in the file:) Tj
+T*
+() Tj
+T*
+(    5 Garage candidates exist. primary=true on the anonymous) Tj
+T*
+(    Garage breaks the tie, so it is built despite lazy-init.) Tj
+T*
+(    Its autowire=byType then needs a Vehicle, finds 5 candidates,) Tj
+T*
+(    and Jeep primary=true breaks THAT tie.) Tj
+T*
+() Tj
+T*
+(    Garage 'GAR_#_05' has been constructed. | info -> ... vehicle=null) Tj
+T*
+() Tj
+T*
+(    No "Parking vehicle" line: autowire=byType injects through the) Tj
+T*
+(    setVehicle\(\) SETTER, and the setter prints nothing. Only the) Tj
+T*
+(    constructor prints.) Tj
+T*
+() Tj
+T*
+(    WITHOUT primary on Jeep, L22 throws:) Tj
+T*
+(      NoUniqueBeanDefinitionException) Tj
+T*
+() Tj
+T*
+(================================================================================) Tj
+T*
+(5.  PHASE 3 - THE FIVE println\(\)s \(L26-30\)) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(  Construction order was 01, 02, 03, 04, 05.) Tj
+T*
+(  PRINT order is DIFFERENT  01, 03, 02, 04, 05) Tj
+T*
+(  because variables are declared bike, car, scooter, truck, unknown:) Tj
+T*
+() Tj
+T*
+(    Garage [id=GAR_#_01, vehicle=Bike [id=BIKE_#_01]]) Tj
+T*
+(    Garage [id=GAR_#_03, vehicle=Car [id=CAR_#_03]]) Tj
+T*
+(    Garage [id=GAR_#_02, vehicle=Scooter [id=SCOOTER_#_02]]) Tj
+T*
+(    Garage [id=GAR_#_04, vehicle=Truck [id=TRUCK_#_05]]) Tj
+T*
+(    Garage [id=GAR_#_05, vehicle=Jeep [id=JEEP_#_04]]) Tj
+T*
+() Tj
+T*
+(  That mismatch is the point of the exercise: garage NUMBER order) Tj
+T*
+(  and garage RANK order are decoupled.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 11 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 4000 >>
+stream
+BT
+/F1 9 Tf
+12 TL
+50 780 Td
+(================================================================================) Tj
+T*
+(6.  PHASE 4 - close\(\)) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(  Destroys singletons in reverse creation order. No destroy-method) Tj
+T*
+(  and no @PreDestroy anywhere, so this is silent.) Tj
+T*
+() Tj
+T*
+(================================================================================) Tj
+T*
+(7.  NOTES / DEFECT FOUND) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(  Garage.java:7 comment says the first garage number will be zero.) Tj
+T*
+(  The code pre-increments:  \(++GARAGE_COUNT\)) Tj
+T*
+(  so the first garage is '01', never '00'.) Tj
+T*
+() Tj
+T*
+(    id = 'GAR_#_' + zeroPad + ++GARAGE_COUNT) Tj
+T*
+(    where zeroPad is '0' when GARAGE_COUNT < 9, else empty) Tj
+T*
+() Tj
+T*
+(  The same pattern in Vehicle also starts at '01', but there the) Tj
+T*
+(  comment does not contradict it. Only the Garage comment is stale.) Tj
+T*
+(  It also misspells 'garage' as 'farage'.) Tj
+T*
+() Tj
+T*
+(================================================================================) Tj
+T*
+(8.  SUMMARY) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(  Eager at startup : g_bike->BIKE_01, g_scooter->SCOOTER_02,) Tj
+T*
+(                     v_car->CAR_03, Jeep->JEEP_04) Tj
+T*
+(  Woken by getBean(): g_car->GAR_03, g_truck->TRUCK_05+GAR_04,) Tj
+T*
+(                     anon Garage->GAR_05 \(autowired Jeep\)) Tj
+T*
+(  close\(\) silently destroys all singletons.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+0
+%%EOF

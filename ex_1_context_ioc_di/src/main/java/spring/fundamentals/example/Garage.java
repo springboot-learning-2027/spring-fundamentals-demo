@@ -1,6 +1,6 @@
-package spring.fundamenals.example;
+package spring.fundamentals.example;
 
-import spring.fundamenals.example.vehicles.Vehicle;
+import spring.fundamentals.example.vehicles.Vehicle;
 
 public class Garage {
 
@@ -11,21 +11,23 @@ public class Garage {
 
     public Garage() {
         this.id = "GAR_#_" + ((GARAGE_COUNT < 9) ? "0" : "") + (++GARAGE_COUNT);
-        System.out.println("Garage '" + this.id + "' has been constructed.");
+        System.out.println("Garage '" + this.id + "' has been constructed. | info -> " + this);
     }
 
     public Garage(Vehicle vehicle) {
         this();
         this.vehicle = vehicle;
-        System.out.println("<<" + this.status() + ">>");
+        System.out.println(
+                "Parking vehicle '" + this.vehicle.getId() + "'  into garage '" + this.id + "'. | info -> " + this);
     }
 
     public void setVehicle(Vehicle vehicle) {
         this.vehicle = vehicle;
     }
 
-    public String status() {
-        return "Garage '" + this.id + "' " + ((vehicle == null) ? "is empty." : "has vehicle '" + this.vehicle.getId() + "'.");
+    @Override
+    public String toString() {
+        return "Garage [id=" + id + ", vehicle=" + vehicle + "]";
     }
 
 }

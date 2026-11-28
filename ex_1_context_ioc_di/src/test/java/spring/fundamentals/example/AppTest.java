@@ -1,4 +1,4 @@
-package spring.fundamenals.example;
+package spring.fundamentals.example;
 
 import static org.junit.Assert.assertTrue;
 

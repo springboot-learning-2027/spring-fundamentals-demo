@@ -1,4 +1,6 @@
-package spring.fundamenals.example.vehicles;
+package spring.fundamentals.example.vehicles.impl;
+
+import spring.fundamentals.example.vehicles.Vehicle;
 
 public class Car extends Vehicle {
 

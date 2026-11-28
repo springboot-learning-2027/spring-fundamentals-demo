@@ -6,35 +6,44 @@
 
     <!-- Garage beans -->
 
-    <bean class="spring.fundamenals.example.Garage" id="g_bike">
-        <constructor-arg name="vehicle" ref="v_bike"/> 
+    <bean class="spring.fundamentals.example.Garage" id="g_bike">
+        <!-- Constructor Injection of Vehicle (Bike) into Garage. -->
+        <constructor-arg name="vehicle" ref="v_bike" />
     </bean>
 
-    <bean class="spring.fundamenals.example.Garage" id="g_car" lazy-init="true">
-        <!-- Constructor injection via arguement name -->
-        <constructor-arg name="vehicle" ref="v_car"/> 
+    <bean class="spring.fundamentals.example.Garage" id="g_car" lazy-init="true"> 
+        <!-- Lazy initialization ... -->
+        <!-- Constructor Injection of Vehicle (Car) into Garage. -->
+        <constructor-arg name="vehicle" ref="v_car" />
     </bean>
 
-    <bean class="spring.fundamenals.example.Garage" id="g_scooter">
-        <!-- Setter injection -->
-        <constructor-arg name="vehicle" ref="v_scooter"/>
+    <bean class="spring.fundamentals.example.Garage" id="g_scooter">
+        <!-- Constructor Injection of Vehicle (Scooter) into Garage. -->
+        <constructor-arg name="vehicle" ref="v_scooter" />
     </bean>
 
-    <bean class="spring.fundamenals.example.Garage" id="g_truck" lazy-init="true">
-        <!-- Constructor injection via arguement index -->
-        <constructor-arg name="vehicle" ref="v_truck"/>
+    <bean class="spring.fundamentals.example.Garage" id="g_truck" lazy-init="true"> 
+        <!-- Lazy initialization ... -->
+        <!-- Constructor Injection of Vehicle (Truck) into Garage. -->
+        <constructor-arg name="vehicle" ref="v_truck" />
     </bean>
+
+    <bean class="spring.fundamentals.example.Garage" lazy-init="true" autowire="byType" primary="true" /> 
+    <!-- Lazy initialization ... -->
+    <!-- Primary garage -->
 
     <!-- Vehicle beans -->
 
-    <bean class="spring.fundamenals.example.vehicles.Bike" id="v_bike"/>
+    <bean class="spring.fundamentals.example.vehicles.impl.Bike" id="v_bike" />
 
-    <bean class="spring.fundamenals.example.vehicles.Car" id="v_car"/>
+    <bean class="spring.fundamentals.example.vehicles.impl.Car" id="v_car" />
 
-    <bean class="spring.fundamenals.example.vehicles.Scooter" id="v_scooter" />
+    <bean class="spring.fundamentals.example.vehicles.impl.Scooter" id="v_scooter" />
 
-    <bean class="spring.fundamenals.example.vehicles.Truck" id="v_truck" lazy-init="true"/>
+    <bean class="spring.fundamentals.example.vehicles.impl.Truck" id="v_truck" lazy-init="true" /> 
+    <!-- Lazy initialization ... -->
 
-    <!-- -->
+    <bean class="spring.fundamentals.example.vehicles.impl.Jeep" primary="true" />
+    <!-- Primary Vehicle -->
 
 </beans>

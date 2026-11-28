@@ -1,4 +1,4 @@
-package spring.fundamenals.example.vehicles;
+package spring.fundamentals.example.vehicles;
 
 public abstract class Vehicle {
 
@@ -17,6 +17,11 @@ public abstract class Vehicle {
 
     public String getId() {
         return id;
+    }
+
+    @Override
+    public String toString() {
+        return this.getClass().getSimpleName() +" [id=" + id + "]";
     }
 
 }

@@ -1,0 +1,277 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 9 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 4000 >>
+stream
+BT
+/F1 9 Tf
+12 TL
+50 780 Td
+(================================================================================) Tj
+T*
+(        SPRING IoC / DI DEMO  -  EXECUTION ORDER  \(PART 2\)) Tj
+T*
+(        App2.java  +  src/main/resources/cfg2.xml) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(NOTE: Derived by reading the source. The project was NOT executed) Tj
+T*
+(      \(the shell is unavailable in this workspace\). Output below is) Tj
+T*
+(      predicted from Spring container semantics.) Tj
+T*
+() Tj
+T*
+(VERIFIED AGAINST: App2.java, cfg2.xml, Garage.java, Vehicle.java, Jeep.java) Tj
+T*
+() Tj
+T*
+(================================================================================) Tj
+T*
+(1.  WHAT cfg2.xml DEFINES - ONE BEAN, ONE INNER BEAN) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(  <bean class="spring.fundamentals.example.Garage">) Tj
+T*
+(      <property name="vehicle">) Tj
+T*
+(          <bean class="spring.fundamentals.example.vehicles.impl.Jeep"/>) Tj
+T*
+(      </property>) Tj
+T*
+(  </bean>) Tj
+T*
+() Tj
+T*
+(  Three differences from cfg.xml:) Tj
+T*
+() Tj
+T*
+(   1  SETTER injection, not constructor injection. The <property>) Tj
+T*
+(      element makes Spring call setVehicle\(Vehicle\).) Tj
+T*
+(   2  INNER bean. Jeep is declared inside the property, so it is) Tj
+T*
+(      anonymous and has no bean definition of its own.) Tj
+T*
+(   3  NO ambiguity. Only one Garage bean exists, so getBean\(Garage.class\)) Tj
+T*
+(      needs no primary flag to resolve.) Tj
+T*
+() Tj
+T*
+(  The outer bean has no id, so Spring derives its name from the) Tj
+T*
+(  fully-qualified class name: spring.fundamentals.example.Garage) Tj
+T*
+() Tj
+T*
+(================================================================================) Tj
+T*
+(2.  PHASE 0 - main\(\) STARTS) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(  App2.java:12   System.out.println\(empty string\)      -> blank line) Tj
+T*
+(  App2.java:14   new ClassPathXmlApplicationContext\(cfg2.xml\)) Tj
+T*
+() Tj
+T*
+(  The context constructor calls refresh\(\), which registers the one) Tj
+T*
+(  bean definition and pre-instantiates it, resolving its property) Tj
+T*
+(  on the way.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 9 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4000 >>
+stream
+BT
+/F1 9 Tf
+12 TL
+50 780 Td
+(================================================================================) Tj
+T*
+(3.  PHASE 1 - EAGER INSTANTIATION \(during refresh\)) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(  The single Garage bean is a non-lazy singleton, so refresh\(\) builds it.) Tj
+T*
+(  ORDER MATTERS: the Garage is instantiated FIRST, then the property is) Tj
+T*
+(  resolved, which is what builds the inner Jeep.) Tj
+T*
+() Tj
+T*
+(   1  Garage constructed   -> GAR_#_01   \(vehicle still null\)) Tj
+T*
+(   2  property resolved    -> inner Jeep -> JEEP_#_01) Tj
+T*
+(   3  setVehicle\(jeep\)     -> silent, the setter prints nothing) Tj
+T*
+() Tj
+T*
+(  PREDICTED CONSOLE OUTPUT \(startup\):) Tj
+T*
+() Tj
+T*
+(    Garage 'GAR_#_01' has been constructed. | info -> Garage [id=GAR_#_01,) Tj
+T*
+(    vehicle=null]) Tj
+T*
+(    Vehicle 'JEEP_#_01' has been built.) Tj
+T*
+() Tj
+T*
+(  There is NO "Parking vehicle" line, unlike cfg.xml. Only the) Tj
+T*
+(  Garage\(Vehicle\) CONSTRUCTOR prints that message. Setter injection) Tj
+T*
+(  is invisible in the log.) Tj
+T*
+() Tj
+T*
+(================================================================================) Tj
+T*
+(4.  PHASE 2 - getBean\(\) AND PHASE 3 - println\(\)) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(  L18  getBean\(Garage.class\)   one candidate, already cached -> no output) Tj
+T*
+(  L19  println\(unknownGarage\)) Tj
+T*
+() Tj
+T*
+(    Garage [id=GAR_#_01, vehicle=Jeep [id=JEEP_#_01]]) Tj
+T*
+() Tj
+T*
+(  Counters read 01 because each main\(\) is a fresh JVM. The static) Tj
+T*
+(  GARAGE_COUNT and VEHICLE_COUNT fields do not carry over from App.) Tj
+T*
+() Tj
+T*
+(================================================================================) Tj
+T*
+(5.  PHASE 4 - close\(\)) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(  Silent. No destroy-method and no @PreDestroy in this project.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 9 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 4000 >>
+stream
+BT
+/F1 9 Tf
+12 TL
+50 780 Td
+(================================================================================) Tj
+T*
+(6.  THE LESSON - AN INNER BEAN IS NOT IN THE CONTEXT) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(  Jeep has no bean definition in cfg2.xml. It exists only as a) Tj
+T*
+(  dependency handed to that one Garage. Therefore:) Tj
+T*
+() Tj
+T*
+(    getBean\(Jeep.class\)  ->  NoSuchBeanDefinitionException) Tj
+T*
+(    getBean\("jeep"\)      ->  NoSuchBeanDefinitionException) Tj
+T*
+() Tj
+T*
+(  Contrast with cfg.xml, where Jeep is a top-level PRIMARY bean that) Tj
+T*
+(  the anonymous Garage autowires by type. An inner bean is invisible) Tj
+T*
+(  to the rest of the container; a top-level bean is fetchable.) Tj
+T*
+() Tj
+T*
+(================================================================================) Tj
+T*
+(7.  DEFECT FOUND AND FIXED) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(  cfg2.xml line 11 originally pointed the inner bean at) Tj
+T*
+(      spring.fundamentals.example.vehicles.Jeep) Tj
+T*
+(  but Jeep actually lives in) Tj
+T*
+(      spring.fundamentals.example.vehicles.impl) Tj
+T*
+(  The context would have failed with ClassNotFoundException before) Tj
+T*
+(  creating any bean. Corrected to ...vehicles.impl.Jeep.) Tj
+T*
+() Tj
+T*
+(================================================================================) Tj
+T*
+(8.  SUMMARY) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(  One singleton Garage, one anonymous inner Jeep, setter injection.) Tj
+T*
+(  Predicted output: GAR_#_01 parked with JEEP_#_01, no parking line.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+0
+%%EOF

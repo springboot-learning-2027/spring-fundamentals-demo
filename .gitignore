@@ -1,0 +1,93 @@
+# =====================================================================
+#  .gitignore — Spring Fundamentals Demo (multi-module Maven repo)
+#  Rule of thumb: ignore things Git can regenerate or that belong to
+#  one machine. NEVER ignore anything a fresh clone needs to build.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# Maven build output — the rule that matters most.
+# No leading slash => a directory named "target" matches at ANY depth,
+# so every current and future module (ex_1_..., ex_2_..., ...) is
+# covered automatically. The whole directory is ignored, .class files
+# included — no separate rule needed for build output.
+# (Do NOT also write "**/target/" — it's redundant.)
+# ---------------------------------------------------------------------
+target/
+
+# Belt-and-braces: catches .class files from manual "javac" runs that
+# land outside target/. Redundant for a clean Maven build.
+*.class
+
+# ---------------------------------------------------------------------
+# IDE — IntelliJ IDEA
+# ---------------------------------------------------------------------
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# ---------------------------------------------------------------------
+# IDE — VS Code
+# Ignoring the whole folder keeps machine-specific paths out of history.
+# If you WANT to share run/debug config, replace ".vscode/" with:
+#   .vscode/*
+#   !.vscode/settings.json
+#   !.vscode/launch.json
+#   !.vscode/extensions.json
+# ---------------------------------------------------------------------
+.vscode/
+
+# ---------------------------------------------------------------------
+# IDE — Eclipse / Spring Tool Suite (STS)
+# Safe ONLY if everyone imports as "Existing Maven Project" (Maven then
+# owns .classpath/.project). If students open it as a plain Eclipse
+# project, delete these lines or the repo will look broken to them.
+# ---------------------------------------------------------------------
+.classpath
+.project
+.settings/
+.apt_generated/
+.springBeans
+.sts4-cache/
+
+# ---------------------------------------------------------------------
+# IDE — NetBeans
+# ---------------------------------------------------------------------
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# ---------------------------------------------------------------------
+# Logs
+# ---------------------------------------------------------------------
+*.log
+
+# ---------------------------------------------------------------------
+# Packaged artifacts — with one critical exception.
+# "!.mvn/wrapper/maven-wrapper.jar" MUST stay: without it, fresh clones
+# fail with "./mvnw: cannot find maven-wrapper.jar". The "!" works only
+# because .mvn/ itself is not ignored.
+#
+# Deliberately NOT ignoring *.zip / *.rar / *.tar.gz — too broad, it
+# would silently hide test fixtures and sample data files.
+# ---------------------------------------------------------------------
+*.jar
+*.war
+*.ear
+!.mvn/wrapper/maven-wrapper.jar
+
+# ---------------------------------------------------------------------
+# Secrets / local environment — never commit these
+# ---------------------------------------------------------------------
+.env
+.env.local
+
+# ---------------------------------------------------------------------
+# OS cruft
+# ---------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini

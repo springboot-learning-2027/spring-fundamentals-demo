@@ -1,0 +1,30 @@
+<!DOCTYPE web-app PUBLIC "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN" "http://java.sun.com/dtd/web-app_2_3.dtd">
+
+<web-app>
+  <display-name>Sample Servlet Web Application</display-name>
+
+  <!-- Servletes -->
+
+  <servlet>
+    <servlet-name>read_servlet</servlet-name>
+    <servlet-class>servlet.web.app.controller.ReadServlet</servlet-class>
+  </servlet>
+
+  <servlet>
+    <servlet-name>write_servlet</servlet-name>
+    <servlet-class>servlet.web.app.controller.WriteServlet</servlet-class>
+  </servlet>
+
+  <!-- Servlet Mappings -->
+
+  <servlet-mapping>
+    <servlet-name>read_servlet</servlet-name>
+    <url-pattern>/read</url-pattern>
+  </servlet-mapping>
+
+  <servlet-mapping>
+    <servlet-name>write_servlet</servlet-name>
+    <url-pattern>/write</url-pattern>
+  </servlet-mapping>
+
+</web-app>

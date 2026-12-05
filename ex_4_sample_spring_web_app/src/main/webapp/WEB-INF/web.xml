@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?> <!-- Strictly must be the 1st line if provided. Line number 1 -->
+
+<!-- <!DOCTYPE web-app PUBLIC "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
+"http://java.sun.com/dtd/web-app_2_3.dtd"> -->
+
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+  version="6.0">
+
+  <display-name>Sample Spring Web Application</display-name>
+
+  <!-- Converts POST requests carrying a hidden "_method" field into PUT / PATCH / DELETE. -->
+  <filter>
+    <filter-name>hidden-http-method-filter</filter-name>
+    <filter-class>org.springframework.web.filter.HiddenHttpMethodFilter</filter-class>
+  </filter>
+
+  <!-- Maps the verb-override filter to every request so all forms are covered. -->
+  <filter-mapping>
+    <filter-name>hidden-http-method-filter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+
+  <!-- Must be declared after the filter above so handler mapping sees the overridden verb. -->
+
+  <servlet>
+    <servlet-name>front-controller</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+  </servlet>
+
+  <servlet-mapping>
+    <servlet-name>front-controller</servlet-name>
+    <url-pattern>/</url-pattern>
+  </servlet-mapping>
+
+</web-app>

@@ -1,0 +1,234 @@
+/* ---------- Page ---------- */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: #f4f6fb;
+  color: #333;
+  margin: 0;
+  padding: 24px;
+}
+
+h1 {
+  color: #3b4cca;
+  border-bottom: 3px solid #ffcb05;
+  padding-bottom: 8px;
+  margin-top: 0;
+}
+
+/* ---------- Operations (full-width cards, stacked) ---------- */
+#operations {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+#addNewPerson,
+#updateExistingPerson,
+#updateExistingPersonSpecificData,
+#deleteExistingPerson {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 14px 18px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
+  border-left: 5px solid #3b4cca;
+}
+
+#addNewPerson {
+  border-left-color: #2e9e5b;
+}
+
+#updateExistingPerson {
+  border-left-color: #3b4cca;
+}
+
+#updateExistingPersonSpecificData {
+  border-left-color: #e09f1f;
+}
+
+#deleteExistingPerson {
+  border-left-color: #d3453d;
+}
+
+/* ---------- Forms: fields + button side by side ---------- */
+#addNewPerson form,
+#updateExistingPerson form,
+#updateExistingPersonSpecificData form,
+#deleteExistingPerson form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+form label {
+  flex: 0 0 auto;
+  margin: 0;
+  font-size: 0.82em;
+  font-weight: 600;
+  color: #555;
+}
+
+form input[type="text"],
+form input[type="number"] {
+  flex: 1 1 140px;
+  min-width: 90px;
+  padding: 8px 10px;
+  border: 1px solid #ccd;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 0.95em;
+  background: #fbfcff;
+}
+
+form input:focus {
+  outline: none;
+  border-color: #3b4cca;
+  box-shadow: 0 0 0 2px rgba(59, 76, 202, 0.15);
+  background: #fff;
+}
+
+/* ---------- Buttons ---------- */
+button {
+  flex: 0 0 auto;
+  margin-top: 0;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 4px;
+  background: #3b4cca;
+  color: #fff;
+  font-size: 0.9em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #2a38a8;
+}
+
+/* Refresh button only (the sole direct form child of body) */
+body>form button {
+  background: #6c7a89;
+}
+
+body>form button:hover {
+  background: #4e5a66;
+}
+
+/* Per-card button colors */
+#addNewPerson button {
+  background: #2e9e5b;
+}
+
+#addNewPerson button:hover {
+  background: #238049;
+}
+
+#updateExistingPersonSpecificData button {
+  background: #e09f1f;
+}
+
+#updateExistingPersonSpecificData button:hover {
+  background: #c2881a;
+}
+
+#deleteExistingPerson button {
+  background: #d3453d;
+}
+
+#deleteExistingPerson button:hover {
+  background: #b23832;
+}
+
+/* ---------- Tables ---------- */
+#numericInfo,
+#db {
+  margin-top: 24px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+thead th {
+  background: #3b4cca;
+  color: #fff;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 0.88em;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Numeric Info table ---------- */
+#numericInfoTable thead th {
+  background: #6a3bbf;
+  text-align: center;
+}
+
+.numericInfoTableDataLeft {
+  padding: 10px 14px;
+  background: #eef1fb;
+  font-weight: 600;
+  color: #3b4cca;
+  width: 60%;
+}
+
+.numericInfoTableDataRight {
+  padding: 10px 14px;
+  text-align: right;
+  font-weight: 700;
+  color: #222;
+  font-size: 1.05em;
+}
+
+/* ---------- Persons (db) table ---------- */
+.dbTableRow td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eef1fb;
+  font-size: 0.93em;
+}
+
+.dbTableRow:nth-child(even) {
+  background: #f7f9ff;
+}
+
+.dbTableRow:hover {
+  background: #eef3ff;
+}
+
+.id {
+  font-weight: 700;
+  color: #3b4cca;
+}
+
+.personFirstName {
+  color: #2e9e5b;
+}
+
+.personLastName {
+  color: #2e9e5b;
+}
+
+.personFullName {
+  font-weight: 600;
+  color: #222;
+}
+
+.callName {
+  color: #e09f1f;
+  font-style: italic;
+}
+
+.personAka {
+  color: #777;
+  font-size: 0.88em;
+}
+
+#updateExistingPersonSpecificData {
+  display: none;
+}

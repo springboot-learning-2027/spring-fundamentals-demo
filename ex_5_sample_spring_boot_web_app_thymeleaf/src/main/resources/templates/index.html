@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sample Spring Boot Thymleaf Web Application</title>
+  <link rel="stylesheet" th:href="@{/styles.css}" />
+</head>
+
+<body>
+  <h1>Sample Spring Boot Thymleaf Web Application</h1>
+
+  <!-- Refresh -> GET /sswa/mvc -->
+  <form th:action="@{/mvc}" method="get">
+    <button type="submit">Refresh</button>
+  </form>
+
+  <div id="operations">
+
+    <!-- Add Person -> POST /sswa/mvc -->
+    <div id="addNewPerson">
+      <form th:action="@{/mvc}" method="post" accept-charset="UTF-8">
+        <label for="add-firstName">First Name</label>
+        <input id="add-firstName" name="firstName" type="text" />
+
+        <label for="add-lastName">Last Name</label>
+        <input id="add-lastName" name="lastName" type="text" />
+
+        <label for="add-callName">Call Name</label>
+        <input id="add-callName" name="callName" type="text" />
+
+        <button type="submit">Add Person</button>
+      </form>
+    </div>
+
+    <!-- Update Person -> PUT /sswa/mvc/{id} (action is completed by the script at the bottom) -->
+    <div id="updateExistingPerson">
+      <form id="updateForm" th:action="@{/mvc}" method="post" accept-charset="UTF-8">
+        <input type="hidden" name="_method" value="PUT" />
+
+        <label for="update-id">ID</label>
+        <input id="update-id" type="number" required />
+
+        <label for="update-firstName">First Name</label>
+        <input id="update-firstName" name="firstName" type="text" />
+
+        <label for="update-lastName">Last Name</label>
+        <input id="update-lastName" name="lastName" type="text" />
+
+        <label for="update-callName">Call Name</label>
+        <input id="update-callName" name="callName" type="text" />
+
+        <button type="submit">Update Person</button>
+      </form>
+    </div>
+
+    <!-- Update Specific Data -> PATCH /sswa/mvc/{id} -->
+    <div id="updateExistingPersonSpecificData">
+      <form id="patchForm" th:action="@{/mvc}" method="post" accept-charset="UTF-8">
+        <input type="hidden" name="_method" value="PATCH" />
+
+        <label for="patch-id">ID</label>
+        <input id="patch-id" type="number" required />
+
+        <label for="patch-firstName">First Name</label>
+        <input id="patch-firstName" name="firstName" type="text" />
+
+        <label for="patch-lastName">Last Name</label>
+        <input id="patch-lastName" name="lastName" type="text" />
+
+        <label for="patch-callName">Call Name</label>
+        <input id="patch-callName" name="callName" type="text" />
+
+        <button type="submit">Update Person Specific Data</button>
+      </form>
+    </div>
+
+    <!-- Remove Person -> DELETE /sswa/mvc (id = request parameter) -->
+    <div id="deleteExistingPerson">
+      <form th:action="@{/mvc}" method="post" accept-charset="UTF-8">
+        <input type="hidden" name="_method" value="DELETE" />
+
+        <label for="delete-id">ID</label>
+        <input id="delete-id" name="id" type="number" required />
+
+        <button type="submit">Remove Person</button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Numeric Info (request-scope model attributes) -->
+  <div id="numericInfo">
+    <table id="numericInfoTable">
+      <thead id="numericInfoTableHead">
+        <tr>
+          <th colspan="2">Basic Info</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="numericInfoTableRow">
+          <td class="numericInfoTableDataLeft">Person Count</td>
+          <td class="numericInfoTableDataRight" th:text="${personCount ?: 0}">0</td>
+        </tr>
+        <tr class="numericInfoTableRow">
+          <td class="numericInfoTableDataLeft">Next Person ID</td>
+          <td class="numericInfoTableDataRight" th:text="${nextPersonId ?: 0}">0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Persons table: rows built from the session map (id = map key). -->
+  <div id="db">
+    <table id="dbTable">
+      <thead id="dbTableHead">
+        <tr>
+          <th>ID</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Full Name</th>
+          <th>Call Name</th>
+          <th>(aka) Also Known As</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="dbTableRow" th:if="${#maps.isEmpty(session.persons)}">
+          <td colspan="6">No persons found.</td>
+        </tr>
+        <tr class="dbTableRow" th:each="entry : ${session.persons}"
+          th:with="fullName=${#strings.trim((entry.value.firstName ?: '') + ' ' + (entry.value.lastName ?: ''))}, callName=${entry.value.callName ?: ''}">
+          <td class="id" th:text="${entry.key}">1</td>
+          <td class="personFirstName" th:text="${entry.value.firstName}">First</td>
+          <td class="personLastName" th:text="${entry.value.lastName}">Last</td>
+          <td class="personFullName" th:text="${fullName}">First Last</td>
+          <td class="callName" th:text="${entry.value.callName}">Call</td>
+          <td class="personAka" th:text='|"${fullName}" a.k.a. "${callName}"|'>"First Last" a.k.a. "Call"</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Alert: the controller moves the one-time message from the session into the model. -->
+  <script th:if="${message != null}" th:inline="javascript">
+    alert(/*[[${message}]]*/ '');
+  </script>
+
+  <!-- Completes the form action to /sswa/mvc/{id} for the PUT and PATCH forms. -->
+  <script th:inline="javascript">
+    function wireIdForm(formId, idInputId) {
+      var base = /*[[@{/mvc/}]]*/ '/mvc/';
+      document.getElementById(formId).addEventListener('submit', function (event) {
+        event.target.action = base + document.getElementById(idInputId).value;
+      });
+    }
+    wireIdForm('updateForm', 'update-id');
+    wireIdForm('patchForm', 'patch-id');
+  </script>
+</body>
+
+</html>

@@ -20,7 +20,7 @@ public class LoggingAspect {
                         + " || execution(* spring.web.example.services.ReadWriteService.*(..))" // )
                         + " || execution(* spring.web.example.controllers.RestResponseController.*(..))")
         public void methodCalled(JoinPoint joinPoint) {
-                LOGGER.info(joinPoint.getSignature().getDeclaringTypeName()
+                LOGGER.debug(joinPoint.getSignature().getDeclaringTypeName()
                                 + "." + joinPoint.getSignature().getName()
                                 + " << -- Method Execution Started -- >> ");
         }
@@ -29,28 +29,28 @@ public class LoggingAspect {
                         + " || execution(* spring.web.example.services.ReadWriteService.*(..))"// )
                         + " || execution(* spring.web.example.controllers.RestResponseController.*(..))")
         public void methodExecuted(JoinPoint joinPoint) {
-                LOGGER.info(joinPoint.getSignature().getDeclaringTypeName()
+                LOGGER.debug(joinPoint.getSignature().getDeclaringTypeName()
                                 + "." + joinPoint.getSignature().getName()
                                 + " <<-- Method Execution Completed -- >> ");
-
         }
 
         @AfterReturning("execution(* spring.web.example.repositories.Database.*(..))"// )
                         + " || execution(* spring.web.example.services.ReadWriteService.*(..))"// )
                         + " || execution(* spring.web.example.controllers.RestResponseController.*(..))")
         public void methodComputedAndDataReturned(JoinPoint joinPoint) {
-                LOGGER.info(joinPoint.getSignature().getDeclaringTypeName()
+                LOGGER.debug(joinPoint.getSignature().getDeclaringTypeName()
                                 + "." + joinPoint.getSignature().getName()
                                 + " <<-- Method Computation Completed | Computed Data Returned (If Any)-- >> ");
         }
 
-        @AfterThrowing("execution(* spring.web.example.repositories.Database.*(..))"// )
+        @AfterThrowing(pointcut = "execution(* spring.web.example.repositories.Database.*(..))"// )
                         + " || execution(* spring.web.example.services.ReadWriteService.*(..))"// )
-                        + " || execution(* spring.web.example.controllers.RestResponseController.*(..))")
-        public void methodThrownError(JoinPoint joinPoint) {
-                LOGGER.info(joinPoint.getSignature().getDeclaringTypeName()
+                        + " || execution(* spring.web.example.controllers.RestResponseController.*(..))", throwing = "error")
+        public void methodThrownError(JoinPoint joinPoint, Throwable error) {
+                LOGGER.error("\n\n" + joinPoint.getSignature().getDeclaringTypeName()
                                 + "." + joinPoint.getSignature().getName()
-                                + " <<-- Method Thrown Error -->> ");
+                                + " <<-- Method Thrown Error -->> "
+                                + error.getClass().getName() + ": " + error.getMessage() + "\n\n");
         }
 
 }

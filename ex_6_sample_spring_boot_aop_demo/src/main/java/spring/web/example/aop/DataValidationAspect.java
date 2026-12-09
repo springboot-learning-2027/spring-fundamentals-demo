@@ -33,7 +33,7 @@ public class DataValidationAspect {
 
         Object result = joinPoint.proceed(arguements);
 
-        LOGGER.info(joinPoint.getSignature().getDeclaringTypeName()
+        LOGGER.debug(joinPoint.getSignature().getDeclaringTypeName()
                 + "."
                 + joinPoint.getSignature().getName()
                 + " { personId=" + personId + ", updatedPersonId=" + arguements[0] + "}");

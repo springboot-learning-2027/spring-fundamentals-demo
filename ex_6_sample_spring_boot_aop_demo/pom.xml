@@ -40,8 +40,9 @@
 		https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-aop -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-aop</artifactId>
-			<version>3.5.14</version>
+			<artifactId>spring-boot-starter-aspectj</artifactId>
+			<!-- <artifactId>spring-boot-starter-aop</artifactId> -->
+			<!-- <version>3.5.14</version> -->
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

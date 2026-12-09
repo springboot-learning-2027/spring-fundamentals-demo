@@ -37,7 +37,7 @@ public class PerformanceMonitoringAspect {
         } finally {
             long endTime = System.currentTimeMillis();
             long executionTime = endTime - startTime;
-            LOGGER.info(joinPoint.getSignature().getDeclaringTypeName()
+            LOGGER.debug(joinPoint.getSignature().getDeclaringTypeName()
                     + "."
                     + joinPoint.getSignature().getName()
                     + " <<-- Method Execution Time: " + executionTime + " milliseconds -->> ");
